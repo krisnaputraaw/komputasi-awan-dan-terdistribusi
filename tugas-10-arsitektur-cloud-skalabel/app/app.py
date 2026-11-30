@@ -17,8 +17,7 @@ class Handler(BaseHTTPRequestHandler):
         # Simulasikan sedikit beban kerja
         time.sleep(0.05)
 
-        # TODO 2: kembalikan response berisi INSTANCE_ID, misalnya
-        # body: f"Ditangani oleh instance: {INSTANCE_ID}\n"
+        body = f"Ditangani oleh instance: {INSTANCE_ID}\n".encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/plain")
         self.end_headers()
