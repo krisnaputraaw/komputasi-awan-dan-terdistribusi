@@ -30,7 +30,9 @@ def kirim_request():
             # yang kalian buat di app.py, lalu:
             # with lock:
             #     hasil[instance_id] += 1
-            pass
+            instance_id = body.split(":", 1)[-1].strip()
+            with lock:
+                hasil[instance_id] += 1
     except Exception as e:
         with lock:
             hasil["ERROR"] += 1
@@ -47,6 +49,9 @@ def main():
         t.start()
         # TODO 3: batasi jumlah thread aktif bersamaan sesuai CONCURRENCY
         # (mis. dengan semaphore, atau proses batch per CONCURRENCY thread).
+        if len(threads) % CONCURRENCY == 0:
+            for bt in threads[-CONCURRENCY:]:
+                bt.join()
 
     for t in threads:
         t.join()
