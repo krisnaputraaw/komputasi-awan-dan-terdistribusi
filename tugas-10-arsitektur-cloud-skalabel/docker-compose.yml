@@ -6,6 +6,8 @@ services:
     environment:
       - INSTANCE_ID=app1
       - PORT=8000
+    cpus: 2.0
+    mem_limit: 1g
 
   app2:
     build: ./app
@@ -36,6 +38,3 @@ services:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
       - app1
-      - app2
-      - app3
-      - app4

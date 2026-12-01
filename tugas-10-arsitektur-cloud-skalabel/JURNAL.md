@@ -57,7 +57,7 @@ Setelah penambahan instance, jumlah request yang diterima setiap aplikasi berkur
 
 ## Hasil Vertical Scaling (1 instance besar)
 
-- Latensi/kegagalan dibanding horizontal: ...
+Hasil pengujian menunjukkan bahwa seluruh 300 request berhasil diarahkan ke satu instance dengan waktu penyelesaian 4,10 detik. Dibandingkan pengujian horizontal scaling, waktu penyelesaian vertical scaling lebih lama. Hal ini menunjukkan bahwa pada konfigurasi dan beban pengujian ini, penggunaan beberapa instance dengan load balancer memberikan hasil yang lebih baik dibandingkan mengandalkan satu instance dengan resource lebih besar.
 
 ## Log Penggunaan AI (Level 2)
 
