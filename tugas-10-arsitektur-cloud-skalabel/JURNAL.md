@@ -1,21 +1,68 @@
 # Jurnal Proses — Tugas 10
 
 ## Setup Nginx & multi-instance
-- Kendala saat konfigurasi upstream: ...
+
+Pada tahap awal, dilakukan konfigurasi Nginx sebagai Load Balancer untuk mendistribusikan request ke tiga instance aplikasi, yaitu app1, app2, dan app3.
+
+Nginx menggunakan konfigurasi upstream dengan metode Round Robin. Setiap instance menjalankan aplikasi yang sama, tetapi memiliki INSTANCE_ID berbeda agar request yang diterima dapat diidentifikasi.
+
+Kendala saat konfigurasi:
+
+- Docker Engine sempat tidak dapat diakses karena Docker Desktop belum berjalan.
+- Setelah Docker Desktop berhasil dijalankan, seluruh container dapat berjalan dengan normal.
+- Muncul peringatan bahwa atribut version pada Docker Compose sudah tidak digunakan pada versi terbaru. Peringatan tersebut tidak mengganggu proses menjalankan container.
 
 ## Hasil Load Test Horizontal (3 instance)
-- Distribusi request per instance: ...
+
+Pengujian dilakukan menggunakan 300 request dengan concurrency sebanyak 30 thread.
+
+Hasil pengujian:
+
+Instance Jumlah Request Persentase
+
+---
+
+app1 100 33,33%
+app2 100 33,33%
+app3 100 33,33%
+**Total** **300** **100%**
+
+Waktu penyelesaian: 1,00 detik.
+
+Berdasarkan hasil pengujian, seluruh instance mendapatkan jumlah request yang sama. Hal ini menunjukkan bahwa Nginx berhasil mendistribusikan beban secara merata menggunakan metode Round Robin.
 
 ## Hasil Setelah Scale-up (4 instance)
-- Distribusi request per instance: ...
+
+Pada tahap ini dilakukan penambahan satu instance aplikasi, yaitu
+`app4`, melalui Docker Compose. Konfigurasi Nginx juga diperbarui agar
+`app4` dapat menerima request.
+
+Pengujian kembali dilakukan menggunakan 300 request dengan concurrency sebanyak 30 thread.
+
+Hasil pengujian:
+
+Instance Jumlah Request Persentase
+
+---
+
+app1 75 25%
+app2 75 25%
+app3 75 25%
+app4 75 25%
+**Total** **300** **100%**
+
+**Waktu penyelesaian:** 0,94 detik.
+
+Setelah penambahan instance, jumlah request yang diterima setiap aplikasi berkurang dari 100 menjadi 75 request. Hal ini menunjukkan bahwa penambahan instance memungkinkan beban kerja dibagi ke lebih banyak backend.
 
 ## Hasil Vertical Scaling (1 instance besar)
+
 - Latensi/kegagalan dibanding horizontal: ...
 
 ## Log Penggunaan AI (Level 2)
 
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
 
-| Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
-|---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| Tanggal    | Tool AI | Prompt yang diberikan                                                                                 | Ringkasan saran/ide AI                                                      | Bagaimana diolah jadi tulisan/kode sendiri                                                 |
+| ---------- | ------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| 01-12-2026 | ChatGPT | Brainstorming mengenai konsep load balancing dan perbedaan horizontal scaling dengan vertical scaling | mendapat gambaran mengenai distribusi beban dan penambahan kapasitas server | digunakan sebagai bahan pemahaman awal, kemudian disesuaikan dengan hasil diskusi kelompok |
