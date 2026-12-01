@@ -63,6 +63,8 @@ Hasil pengujian menunjukkan bahwa seluruh 300 request berhasil diarahkan ke satu
 
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
 
-| Tanggal    | Tool AI | Prompt yang diberikan                                                                                 | Ringkasan saran/ide AI                                                      | Bagaimana diolah jadi tulisan/kode sendiri                                                 |
-| ---------- | ------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
+| ---| --- | --- | --- | --- |
 | 01-12-2026 | ChatGPT | Brainstorming mengenai konsep load balancing dan perbedaan horizontal scaling dengan vertical scaling | mendapat gambaran mengenai distribusi beban dan penambahan kapasitas server | digunakan sebagai bahan pemahaman awal, kemudian disesuaikan dengan hasil diskusi kelompok |
+| 01 Desember 2026 | ChatGPT | Meminta penjelasan mengenai konsep dasar cloud computing dan scalable cloud architecture | Mendapatkan pemahaman tentang cloud computing serta kemampuan sistem menyesuaikan kapasitas ketika jumlah pengguna meningkat | Digunakan sebagai dasar pemahaman sebelum menganalisis arsitektur cloud pada tugas |
+| 01 Desember 2026 | ChatGPT |	Meminta penjelasan mengenai perbedaan vertical scaling dan horizontal scaling beserta contohnya | Memahami perbedaan peningkatan spesifikasi satu server dengan penambahan beberapa server untuk menangani beban kerja | Penjelasan disusun kembali menggunakan bahasa sendiri dan disesuaikan dengan kebutuhan analisis tugas |
