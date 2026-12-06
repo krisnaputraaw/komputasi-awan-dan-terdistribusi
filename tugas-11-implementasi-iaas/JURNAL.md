@@ -29,3 +29,4 @@
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 | --- | --- | --- | --- | --- |
 | 6 Desember 2026 | ChatGPT | Bagaimana langkah pengujian Docker setelah Docker image berhasil dibangun? | Memberikan gambaran tahapan pengujian, mulai dari menjalankan container, memeriksa status container, hingga melihat hasil log otomasi. | Perintah pengujian dijalankan sendiri melalui PowerShell dan hasilnya diperiksa berdasarkan output Docker. |
+| 6 Desember 2026 | ChatGPT | Meminta penjelasan mengenai pembagian tanggung jawab antara pengguna dan penyedia layanan pada model IaaS | Mendapatkan gambaran mengenai pengelolaan infrastruktur, sistem operasi, runtime, dan aplikasi pada IaaS | Digunakan sebagai referensi untuk menjelaskan alasan skenario yang dikerjakan termasuk dalam model IaaS |
