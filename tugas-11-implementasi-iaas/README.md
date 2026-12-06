@@ -20,6 +20,7 @@ Sebuah perusahaan butuh **server Linux kustom** untuk menjalankan script otomasi
 
 3. Untuk deployment ke AWS EC2, sistem ini cukup menggunakan instance t2.micro atau t3.micro dengan 1vCPU, RAM 1GiB, Ubuntu server 22.04, dan penyimpanan EBS sebesar 8gb. Estimasi biaya penggunaan di luar free tier sekitar 200rb per bulan termasuk biaya instance, penyimpanan, dan IP publik. sementara itu, simulasi menggunakan Docker secara lokal tidak memerlukan biaya penyewaan cloud.
 
+
 ## Struktur Submission
 
 ```
