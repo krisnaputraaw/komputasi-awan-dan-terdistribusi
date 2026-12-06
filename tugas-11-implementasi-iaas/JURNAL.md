@@ -2,7 +2,7 @@
 
 ## Pemilihan skenario otomasi
 
-- Skenario dipilih & alasan: ...
+- Skenario dipilih & alasan: Skenario yang dipilih adalah Health Check Periodik, yaitu pemantauan service Python HTTP Server pada port 8080 setiap lima detik menggunakan curl. hasil pemeriksaaan dicatat dalam file provision.log. oengujian dilakukan dengan menghentikan service pada pemeriksaan keempat untuk mensimulasikan gangguan dan menjalankannya kembali pada pemeriksaan kedelapan sebagai simulasi pemulihan. Skenario ini dipilih karena mudah diterapkan, tidak membutuhkan banyak tools, serta dapat menunjukkan proses pemantauan kondisi service secara otomatis tanpa pemeriksaan manual.
 
 ## Kendala saat build/run
 
@@ -26,6 +26,6 @@
 
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
 
-| Tanggal         | Tool AI | Prompt yang diberikan                                                      | Ringkasan saran/ide AI                                                                                                                 | Bagaimana diolah jadi tulisan/kode sendiri                                                                 |
-| --------------- | ------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
+| --- | --- | --- | --- | --- |
 | 6 Desember 2026 | ChatGPT | Bagaimana langkah pengujian Docker setelah Docker image berhasil dibangun? | Memberikan gambaran tahapan pengujian, mulai dari menjalankan container, memeriksa status container, hingga melihat hasil log otomasi. | Perintah pengujian dijalankan sendiri melalui PowerShell dan hasilnya diperiksa berdasarkan output Docker. |

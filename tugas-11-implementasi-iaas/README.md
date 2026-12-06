@@ -6,37 +6,19 @@
 
 Sebuah perusahaan butuh **server Linux kustom** untuk menjalankan script otomasi internal (mis. backup rutin, pembersihan log, health check) dengan **biaya minimal**.
 
-## Kenapa Docker, Bukan AWS/Azure Free Tier?
-
-Materi IaaS biasanya diajarkan dengan provisioning VM sungguhan di AWS EC2/Azure Free Tier. Di kelas ini, kita **sengaja mengganti dengan Docker container** sebagai simulasi VM, supaya:
-- Tidak ada risiko tidak sengaja kena biaya (VM cloud tetap bisa menagih walau "free tier" jika lupa dimatikan, kena data transfer, dsb).
-- Tidak perlu kartu kredit/verifikasi identitas untuk daftar akun cloud.
-- Semua bisa dikerjakan offline di laptop, kapan saja, tanpa kuota internet besar.
-
-**Konsekuensi yang harus kalian sadari dan analisis** (bagian penting dari penilaian tugas ini): container Docker **bukan virtualisasi penuh** seperti VM sungguhan — container berbagi kernel dengan host, sedangkan VM (baik on-premise via VirtualBox maupun di cloud) punya kernel sendiri yang terisolasi penuh lewat hypervisor. Ini akan kalian bahas di bagian analisis.
-
-## Tugas Kelompok
-
-1. Buat `Dockerfile` yang mensimulasikan "VM Linux kustom" — mulai dari base image OS penuh (bukan `-slim`/`-alpine`), lalu install tools yang dibutuhkan skrip otomasi kalian (mis. `cron`, `rsync`, `curl`).
-2. Tulis `provision.sh` — script Bash otomasi **perusahaan** yang benar-benar berguna, pilih salah satu skenario (atau buat versi kalian sendiri, jelaskan di README):
-   - **Backup otomatis**: mem-backup sebuah folder ke folder lain terjadwal (pakai `cron`).
-   - **Log rotation & cleanup**: menghapus/mengompres log lebih dari N hari.
-   - **Health check**: mengecek periodik apakah sebuah service (mis. port tertentu) masih hidup, dan mencatat ke file log jika mati.
-3. `Dockerfile` harus meng-copy `provision.sh` ke dalam image dan menjalankannya sebagai bagian dari startup container (simulasi: begitu "VM" menyala, otomasi langsung aktif — seperti *user data script* di EC2).
-4. Buktikan otomasi benar-benar berjalan di dalam container (mis. tunjukkan file backup baru muncul, atau log rotation terjadi, atau health check mendeteksi service mati) — screenshot/log di `bukti/`.
-
-## Cara Menjalankan
-
-```bash
-docker build -t foodgo-custom-vm .
-docker run --rm -it foodgo-custom-vm
-```
-
 ## Analisis yang Wajib Ditulis di `README.md`
 
 1. Jelaskan mengapa skenario ini termasuk **IaaS** (bukan PaaS/SaaS) — kaitkan dengan siapa yang bertanggung jawab mengelola apa (OS, runtime, aplikasi) di model IaaS.
 2. Jelaskan **perbedaan Docker container vs VM sungguhan** (isolasi kernel, overhead, use case mana yang lebih cocok untuk container vs VM) — dan kapan simulasi Docker ini **tidak cukup** merepresentasikan IaaS asli (mis. jika perusahaan butuh kernel Linux custom atau OS berbeda dari host).
 3. Estimasi kasar: jika ini benar-benar di-deploy ke VM cloud (mis. AWS EC2 t2.micro Free Tier), instance seperti apa yang dibutuhkan dan berapa biayanya jika keluar dari batas free tier?
+
+## Jawaban Analisis
+
+1. Seknario ini termasuk model Infrastructure as a Service (IaaS) karena pengguna diberikan mesin dengan sistem operasi Ubuntu 22.04 yang masih kosong dan harus mengelola kebutuhan di dalamnya secara mandiri mulai dari instalasi paket curl dan python3, pembuatan Dockerfile, penyusunan script provision.sh, hingga pengaturan service dan monitoring. Hal in berbeda dengan PaaS yang sudah menyediakan lingkungan aplikasi dan SaaS yang menyediakan aplikasi siap pakai.
+
+2. Docker container lebih ringan dan cepat dijalankan karena menggunakan kernel yang sama dengan host, sedangkan Virtual Machine (VM) memiliki sistem operasi dan kernel sendiri sehingga memberikan isolasi yang lebih kuat. Pada percobaan ini, container dapat berjalan dalam waktu sekitar datu detik dan tetap aktif meskipun service python dihentikan. Namun, docker belum sepenuhnya merepresentasikan VM sungguhan terutama dalam hal isolasi keamanan, pengelolaan kernel dan fitur infrastruktur cloud seperti VPC, EBS, serta auto-scaling.
+
+3. Untuk deployment ke AWS EC2, sistem ini cukup menggunakan instance t2.micro atau t3.micro dengan 1vCPU, RAM 1GiB, Ubuntu server 22.04, dan penyimpanan EBS sebesar 8gb. Estimasi biaya penggunaan di luar free tier sekitar 200rb per bulan termasuk biaya instance, penyimpanan, dan IP publik. sementara itu, simulasi menggunakan Docker secara lokal tidak memerlukan biaya penyewaan cloud.
 
 ## Struktur Submission
 
