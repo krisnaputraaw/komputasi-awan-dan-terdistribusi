@@ -1,10 +1,7 @@
 #!/bin/bash
 # Tugas 11 - Script Otomasi Perusahaan
 #
-# Pilih SATU skenario di bawah (atau buat versi kalian sendiri, jelaskan di README.md):
-#   1. Backup otomatis terjadwal
-#   2. Log rotation & cleanup
-#   3. Health check periodik
+# Skenario yang dipilih: 3. Health check periodik
 #
 # Skeleton ini memberi kerangka umum. Isi TODO sesuai skenario pilihan kelompok.
 
@@ -18,30 +15,45 @@ log() {
 
 log "Provisioning dimulai - simulasi VM baru menyala"
 
-# TODO 1: implementasikan skenario otomasi yang kalian pilih di sini.
-# Contoh skenario Backup:
-#   SOURCE_DIR="/data/penting"
-#   BACKUP_DIR="/data/backup"
-#   mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
-#   cp -r "$SOURCE_DIR"/* "$BACKUP_DIR/backup-$(date +%Y%m%d-%H%M%S)/" 2>/dev/null || true
-#   log "Backup selesai ke $BACKUP_DIR"
-#
-# Contoh skenario Log Rotation:
-#   LOG_DIR="/var/log/aplikasi"
-#   find "$LOG_DIR" -type f -mtime +7 -exec rm {} \;
-#   log "Log lebih dari 7 hari dibersihkan"
-#
-# Contoh skenario Health Check:
-#   while true; do
-#     if ! curl -sf http://localhost:8000/health > /dev/null; then
-#       log "PERINGATAN: service tidak merespons!"
-#     else
-#       log "Service sehat"
-#     fi
-#     sleep 30
-#   done
+# Skenario Health Check:
+# Service dummy (web server Python, port 8080) dicek tiap 5 detik.
+# Untuk demo, service dimatikan di siklus ke-4 (simulasi crash) dan
+# dinyalakan lagi di siklus ke-8 (simulasi recovery).
+PORT=8080
+INTERVAL=5
 
-log "TODO: implementasikan skenario otomasi yang dipilih kelompok"
+python3 -m http.server "$PORT" --directory /tmp > /dev/null 2>&1 &
+SERVICE_PID=$!
+sleep 1
+log "Service dummy dinyalakan (PID $SERVICE_PID, port $PORT)"
+
+# Loop health check berjalan di background agar provisioning bisa selesai
+(
+    count=0
+    while true; do
+        count=$((count + 1))
+
+        if [ "$count" -eq 4 ]; then
+            log "[DEMO] Simulasi crash: service dummy dimatikan"
+            kill "$SERVICE_PID" 2>/dev/null || true
+        fi
+
+        if [ "$count" -eq 8 ]; then
+            log "[DEMO] Simulasi recovery: service dummy dinyalakan ulang"
+            python3 -m http.server "$PORT" --directory /tmp > /dev/null 2>&1 &
+            SERVICE_PID=$!
+            sleep 1
+        fi
+
+        if ! curl -sf --max-time 3 "http://localhost:$PORT/" > /dev/null; then
+            log "PERINGATAN: service di port $PORT MATI / tidak merespons! (cek #$count)"
+        else
+            log "Service sehat (cek #$count)"
+        fi
+
+        sleep "$INTERVAL"
+    done
+) &
 
 log "Provisioning selesai"
 
