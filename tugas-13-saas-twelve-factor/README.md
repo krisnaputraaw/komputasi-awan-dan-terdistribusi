@@ -6,23 +6,30 @@
 
 Aplikasi SaaS sering **rusak saat dipindahkan** dari laptop developer ke lingkungan produksi ("kerja di laptop saya, kok di server error?"). Penyebab paling umum: konfigurasi hardcoded, dependency tidak terkunci versinya, dan asumsi lingkungan lokal yang tidak berlaku di server.
 
-## Tugas Kelompok
+## Ringkasan
 
-Di folder `app/` disediakan **aplikasi contoh yang sengaja melanggar beberapa prinsip Twelve-Factor App** (`bad_app.py`). Tugas kalian:
+Aplikasi contoh `bad_app.py` sengaja dibuat melanggar prinsip Twelve-Factor App. Kami mengaudit aplikasi tersebut pada tiga faktor (Codebase, Dependencies, Config), membuktikan pelanggarannya dengan menjalankan aplikasi, lalu memperbaikinya di `fixed_app.py`. File `bad_app.py` sengaja tidak diubah sebagai bukti "before".
 
-1. **Audit** — temukan dan catat pelanggaran terhadap 3 faktor berikut (fokus tugas ini, sesuai arahan materi):
-   - **Factor I — Codebase**: satu codebase yang dilacak di version control, banyak deploy.
-   - **Factor II — Dependencies**: deklarasikan & isolasi dependency secara eksplisit, jangan asumsikan package "sudah pasti ada" di sistem.
-   - **Factor III — Config**: simpan konfigurasi (kredensial, endpoint, feature flag) di **environment variable**, bukan hardcoded di kode.
-2. **Perbaiki** `bad_app.py` menjadi versi yang sesuai Twelve-Factor App — simpan versi perbaikan sebagai `app/fixed_app.py` (biarkan `bad_app.py` apa adanya sebagai bukti "before").
-3. Tulis **laporan audit** (gunakan [`AUDIT-TEMPLATE.md`](AUDIT-TEMPLATE.md)) yang memetakan tiap pelanggaran ke perbaikannya.
+## Hasil Audit
 
-## Petunjuk yang Harus Dicari di `bad_app.py`
+### Factor I — Codebase
 
-Tanpa memberi tahu semua jawabannya (kalian yang harus menemukan), berikut kategori masalah yang perlu diwaspadai:
-- Kredensial atau URL database yang ditulis langsung di kode.
-- Dependency yang diimpor tapi tidak dicantumkan versinya di manapun (atau tidak ada `requirements.txt` sama sekali).
-- Asumsi path file lokal (mis. `/Users/nama-developer/...`) yang tidak akan ada di server lain.
+- **Pelanggaran:** Password database dan API key tertulis di kode sehingga tersimpan permanen di riwayat git. Kode juga mengasumsikan satu laptop developer.
+- **Perbaikan:** ...
+
+### Factor II — Dependencies
+
+- **Pelanggaran:** requests dipakai tetapi tidak dideklarasikan di file mana pun, dan tidak ada virtual environment. Program gagal dengan ModuleNotFoundError di lingkungan baru.
+- **Perbaikan:** ...
+
+### Factor III — Config
+
+- **Pelanggaran:** Alamat database, API key, URL payment gateway, dan lokasi log tertulis langsung di kode. Program gagal dengan FileNotFoundError di mesin lain.
+- **Perbaikan:** ...
+
+### Temuan tambahan
+
+Saat dijalankan, `bad_app.py` mencetak alamat database lengkap dengan password ke layar, sehingga password bisa bocor lewat output aplikasi. Di versi perbaikan, password tidak lagi dicetak.
 
 ## Struktur Submission
 
