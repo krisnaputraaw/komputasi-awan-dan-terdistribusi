@@ -1,0 +1,25 @@
+=== Bukti Pengujian fixed_app.py (After) ===
+
+--- Test 1: Menjalankan fixed_app.py tanpa environment variable (fail-fast) ---
+$ python3 fixed_app.py
+/private/tmp/venv-t13/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[ERROR] Konfigurasi environment variable wajib belum diisi: DATABASE_URL, PAYMENT_API_KEY, PAYMENT_API_URL. Lihat .env.example untuk panduan variabel yang dibutuhkan.
+
+--- Test 2: Menjalankan fixed_app.py dengan env var lengkap, tanpa LOG_PATH (log ke stdout) ---
+$ DATABASE_URL=postgresql://admin:RahasiaDev123@db.staging.foodgo.com:5432/orders_staging \
+  PAYMENT_API_KEY=sk_test_dummy_123456 \
+  PAYMENT_API_URL=https://sandbox.paymentgateway.example.com/v1/notify \
+  python3 fixed_app.py
+/private/tmp/venv-t13/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Menghubungkan ke database: postgresql://db.staging.foodgo.com:5432/orders_staging
+[LOG] Aplikasi dimulai
+
+--- Test 3: Menjalankan fixed_app.py dengan LOG_PATH kustom ---
+$ LOG_PATH=/tmp/t13-fixed-app.log python3 fixed_app.py
+/private/tmp/venv-t13/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Menghubungkan ke database: postgresql://db.staging.foodgo.com:5432/orders_staging
+Isi /tmp/t13-fixed-app.log:
+Aplikasi dimulai

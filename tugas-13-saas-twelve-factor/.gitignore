@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+
+.venv/
+.venv-before/
+venv/
+
+__pycache__/
+*.pyc
+*.log
+!bukti/*.log
