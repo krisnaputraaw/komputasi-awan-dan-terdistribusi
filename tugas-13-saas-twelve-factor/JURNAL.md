@@ -12,4 +12,6 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
+| 20 Desember 2026 | ChatGPT | Bantu susun kebutuhan dependency aplikasi Python agar dapat dijalankan secara konsisten di lingkungan berbeda | AI menyarankan penggunaan requirements.txt dan virtual environment | Menerapkan saran dengan mencantumkan package requests beserta versinya di requirements.txt |
 | ... | ... | ... | ... | ... |
+
