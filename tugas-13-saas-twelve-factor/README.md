@@ -15,17 +15,17 @@ Aplikasi contoh `bad_app.py` sengaja dibuat melanggar prinsip Twelve-Factor App.
 ### Factor I — Codebase
 
 - **Pelanggaran:** Password database dan API key tertulis di kode sehingga tersimpan permanen di riwayat git. Kode juga mengasumsikan satu laptop developer.
-- **Perbaikan:** ...
+- **Perbaikan:** Kredensial dan path lokal dihapus dari kode (`fixed_app.py`) dan dipindahkan ke environment variable agar satu codebase dapat dipakai di semua lingkungan. File `.gitignore` ditambahkan untuk mengecualikan `.env` dan `.venv`, serta `.env.example` disediakan sebagai panduan variabel tanpa nilai rahasia. Kredensial lama yang sudah ter-commit dianggap bocor dan harus dirotasi.
 
 ### Factor II — Dependencies
 
 - **Pelanggaran:** requests dipakai tetapi tidak dideklarasikan di file mana pun, dan tidak ada virtual environment. Program gagal dengan ModuleNotFoundError di lingkungan baru.
-- **Perbaikan:** ...
+- **Perbaikan:** Dibuat `app/requirements.txt` yang mendeklarasikan dependency `requests` dengan versi terkunci, dan instalasi dilakukan di dalam virtual environment terpisah agar konsisten dan terisolasi dari package sistem.
 
 ### Factor III — Config
 
 - **Pelanggaran:** Alamat database, API key, URL payment gateway, dan lokasi log tertulis langsung di kode. Program gagal dengan FileNotFoundError di mesin lain.
-- **Perbaikan:** ...
+- **Perbaikan:** Seluruh konfigurasi (`DATABASE_URL`, `PAYMENT_API_KEY`, `PAYMENT_API_URL`, dan `LOG_PATH`) dibaca dari environment variable di `fixed_app.py`. Aplikasi menerapkan validasi *fail-fast* jika variabel wajib kosong, menggunakan stdout sebagai fallback bila `LOG_PATH` tidak diisi, dan menyembunyikan kredensial database pada output startup.
 
 ### Temuan tambahan
 
