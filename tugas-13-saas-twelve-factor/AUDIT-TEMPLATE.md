@@ -1,6 +1,12 @@
 # Laporan Audit Twelve-Factor App — `bad_app.py`
 
-**Kelompok:** [nama kelompok]
+**Kelompok:** 
+
+A’ilah Nailul Fa’izah (103072400042)
+
+Krisna Putra Wicaksana (103072400079)
+
+Ulil Albab An-Nuha (103072430017)
 
 ## Factor I — Codebase
 
