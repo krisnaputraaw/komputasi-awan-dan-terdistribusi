@@ -40,8 +40,7 @@ Jika ada yang belum diisi, aplikasi langsung berhenti dengan pesan error yang je
 - Lokasi log diatur lewat variabel LOG_PATH. Jika tidak diisi, log ditampilkan langsung di layar, sehingga tidak butuh folder tertentu.
 
 **Temuan 3:** Saat dijalankan, bad_app.py mencetak alamat database lengkap beserta password ke layar, sehingga password bisa bocor lewat output aplikasi.
-
-**Perbaikan 2:** 
+**Perbaikan 3:** 
 - Pesan tersebut diubah agar tidak lagi menampilkan username dan password.
 
 ## Ringkasan Perubahan di `fixed_app.py`
