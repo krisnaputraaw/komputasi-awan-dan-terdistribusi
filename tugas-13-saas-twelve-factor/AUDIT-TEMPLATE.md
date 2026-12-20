@@ -31,6 +31,7 @@ Ulil Albab An-Nuha (103072430017)
 ## Factor III — Config
 
 **Temuan 1:** Ada tiga nilai konfigurasi yang tertulis langsung di kode. Pertama, DATABASE_URL memuat username, password, dan host database sekaligus. Kedua, PAYMENT_API_KEY memuat API key produksi. Ketiga, URL https://api.paymentgateway.example.com/v1/notify di dalam fungsi kirim_notifikasi_pembayaran juga hardcoded, padahal lingkungan dev atau staging biasanya memakai endpoint sandbox yang berbeda dari produksi.
+
 **Perbaikan 1:** 
 - Ketiga nilai dipindahkan ke environment variable, yaitu pengaturan yang diisi dari luar kode saat aplikasi dijalankan:
 | Variabel | Isi |
@@ -42,10 +43,12 @@ Ulil Albab An-Nuha (103072430017)
 Jika ada yang belum diisi, aplikasi langsung berhenti dengan pesan error yang jelas. Untuk berpindah dari dev ke produksi, cukup mengganti isi variabel tanpa mengubah kode.
 
 **Temuan 2:** LOG_PATH = "/Users/developer-a/foodgo/logs/app.log" adalah path lokal milik satu developer. Di server atau container folder tersebut tidak ada, sehingga open(LOG_PATH, "a") akan error.
+
 **Perbaikan 2:** 
 - Lokasi log diatur lewat variabel LOG_PATH. Jika tidak diisi, log ditampilkan langsung di layar, sehingga tidak butuh folder tertentu.
 
 **Temuan 3:** Saat dijalankan, bad_app.py mencetak alamat database lengkap beserta password ke layar, sehingga password bisa bocor lewat output aplikasi.
+
 **Perbaikan 3:** 
 - Pesan tersebut diubah agar tidak lagi menampilkan username dan password.
 
