@@ -14,13 +14,13 @@ NAMA_KELOMPOK = "Kelompok 7"
 @app.route("/")
 def index():
     return f"{NAMA_KELOMPOK} - Waktu server: {datetime.datetime.now()}"
-    return f"TODO: tampilkan info kelompok - {NAMA_KELOMPOK}"
+
 
 
 @app.route("/health")
 def health():
     return jsonify({"status": "ok", "timestamp": datetime.datetime.now().isoformat()})
-    return jsonify({"status": "TODO"})
+
 
 
 if __name__ == "__main__":
