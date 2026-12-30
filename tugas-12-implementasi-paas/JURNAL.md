@@ -15,4 +15,5 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
+| 30 Desember 2026 | ChatGPT | Menyiapkan deployment aplikasi Flask ke PythonAnywhere menggunakan virtual environment dan konfigurasi WSGI | Memberikan arahan mengenai instalasi dependensi pada server, pengaturan virtual environment, konfigurasi WSGI, dan proses reload aplikasi | Mengikuti tahapan deployment melalui dashboard PythonAnywhere, menggunakan virtual environment tugas12, menyesuaikan konfigurasi aplikasi, kemudian melakukan reload web app |
 | ... | ... | ... | ... | ... |
