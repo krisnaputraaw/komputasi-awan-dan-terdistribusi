@@ -1,0 +1,113 @@
+Looking in links: /usr/share/pip-wheels
+Collecting flask==3.0.3 (from -r requirements.txt (line 1))
+  Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting gunicorn==22.0.0 (from -r requirements.txt (line 2))
+  Downloading gunicorn-22.0.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting Werkzeug>=3.0.0 (from flask==3.0.3->-r requirements.txt (line 1))
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting Jinja2>=3.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting itsdangerous>=2.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting click>=8.1.3 (from flask==3.0.3->-r requirements.txt (line 1))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting blinker>=1.6.2 (from flask==3.0.3->-r requirements.txt (line 1))
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting packaging (from gunicorn==22.0.0->-r requirements.txt (line 2))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->flask==3.0.3->-r requirements.txt (line 1))
+  Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+Downloading gunicorn-22.0.0-py3-none-any.whl (84 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+Installing collected packages: packaging, MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, gunicorn, flask
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 flask-3.0.3 gunicorn-22.0.0 itsdangerous-2.2.0 packaging-26.4
+2026-12-30 10:18:33 *** Starting uWSGI 2.0.28 (64bit) on [Wed Dec 30 10:18:32 2026] ***
+2026-12-30 10:18:33 compiled with version: 11.4.0 on 16 January 2025 20:41:13
+2026-12-30 10:18:33 os: Linux-6.8.0-1069-aws #74~22.04.1-Ubuntu SMP Wed Oct 28 22:17:12 UTC 2026
+2026-12-30 10:18:33 nodename: blue-liveweb50
+2026-12-30 10:18:33 machine: x86_64
+2026-12-30 10:18:33 clock source: unix
+2026-12-30 10:18:33 pcre jit disabled
+2026-12-30 10:18:33 detected number of CPU cores: 4
+2026-12-30 10:18:33 current working directory: /home/ailahfaizah
+2026-12-30 10:18:33 detected binary path: /usr/local/bin/uwsgi
+2026-12-30 10:18:33 *** dumping internal routing table ***
+2026-12-30 10:18:33 [rule: 0] subject: path_info regexp: \.svgz$ action: addheader:Content-Encoding:gzip
+2026-12-30 10:18:33 *** end of the internal routing table ***
+2026-12-30 10:18:33 chdir() to /home/ailahfaizah/
+2026-12-30 10:18:33 your processes number limit is 256
+2026-12-30 10:18:33 your memory page size is 4096 bytes
+2026-12-30 10:18:33 detected max file descriptor number: 123456
+2026-12-30 10:18:33 building mime-types dictionary from file /etc/mime.types...
+2026-12-30 10:18:33 1516 entry found
+2026-12-30 10:18:33 lock engine: pthread robust mutexes
+2026-12-30 10:18:33 thunder lock: disabled (you can enable it with --thunder-lock)
+2026-12-30 10:18:33 uwsgi socket 0 bound to UNIX address /var/sockets/ailahfaizah.pythonanywhere.com/socket fd 3
+2026-12-30 10:18:33 Python version: 3.13.1 (main, Jan 16 2025, 13:50:41) [GCC 11.4.0]
+2026-12-30 10:18:33 Python main interpreter initialized at 0x7908f2800ab0
+2026-12-30 10:18:33 python threads support enabled
+2026-12-30 10:18:33 your server socket listen backlog is limited to 100 connections
+2026-12-30 10:18:33 your mercy for graceful operations on workers is 60 seconds
+2026-12-30 10:18:33 setting request body buffering size to 65536 bytes
+2026-12-30 10:18:33 mapped 334256 bytes (326 KB) for 1 cores
+2026-12-30 10:18:33 *** Operational MODE: single process ***
+2026-12-30 10:18:33 initialized 38 metrics
+2026-12-30 10:18:33 WSGI app 0 (mountpoint='') ready in 0 seconds on interpreter 0x7908f2800ab0 pid: 1 (default app)
+2026-12-30 10:18:33 *** uWSGI is running in multiple interpreter mode ***
+2026-12-30 10:18:33 gracefully (RE)spawned uWSGI master process (pid: 1)
+2026-12-30 10:18:33 spawned uWSGI worker 1 (pid: 2, cores: 1)
+2026-12-30 10:18:33 metrics collector thread started
+2026-12-30 10:18:33 spawned 2 offload threads for uWSGI worker 1
+2026-12-30 10:18:34 announcing my loyalty to the Emperor...
+2026-12-30 10:20:02 Wed Dec 30 10:20:02 2026 - received message 0 from emperor
+2026-12-30 10:20:02 SIGINT/SIGTERM received...killing workers...
+2026-12-30 10:20:03 worker 1 buried after 1 seconds
+2026-12-30 10:20:03 goodbye to uWSGI.
+2026-12-30 10:20:03 VACUUM: unix socket /var/sockets/ailahfaizah.pythonanywhere.com/socket removed.
+2026-12-30 10:20:12 *** Starting uWSGI 2.0.28 (64bit) on [Wed Dec 30 10:20:11 2026] ***
+2026-12-30 10:20:12 compiled with version: 11.4.0 on 16 January 2025 20:41:13
+2026-12-30 10:20:12 os: Linux-6.8.0-1069-aws #74~22.04.1-Ubuntu SMP Wed Oct 28 22:17:12 UTC 2026
+2026-12-30 10:20:12 nodename: blue-liveweb50
+2026-12-30 10:20:12 machine: x86_64
+2026-12-30 10:20:12 clock source: unix
+2026-12-30 10:20:12 pcre jit disabled
+2026-12-30 10:20:12 detected number of CPU cores: 4
+2026-12-30 10:20:12 current working directory: /home/ailahfaizah
+2026-12-30 10:20:12 detected binary path: /usr/local/bin/uwsgi
+2026-12-30 10:20:12 *** dumping internal routing table ***
+2026-12-30 10:20:12 [rule: 0] subject: path_info regexp: \.svgz$ action: addheader:Content-Encoding:gzip
+2026-12-30 10:20:12 *** end of the internal routing table ***
+2026-12-30 10:20:12 chdir() to /home/ailahfaizah/
+2026-12-30 10:20:12 your processes number limit is 256
+2026-12-30 10:20:12 your memory page size is 4096 bytes
+2026-12-30 10:20:12 detected max file descriptor number: 123456
+2026-12-30 10:20:12 building mime-types dictionary from file /etc/mime.types...
+2026-12-30 10:20:12 1516 entry found
+2026-12-30 10:20:12 lock engine: pthread robust mutexes
+2026-12-30 10:20:12 thunder lock: disabled (you can enable it with --thunder-lock)
+2026-12-30 10:20:12 uwsgi socket 0 bound to UNIX address /var/sockets/ailahfaizah.pythonanywhere.com/socket fd 3
+2026-12-30 10:20:12 Python version: 3.13.1 (main, Jan 16 2025, 13:50:41) [GCC 11.4.0]
+2026-12-30 10:20:12 PEP 405 virtualenv detected: /home/ailahfaizah/.virtualenvs/tugas12
+2026-12-30 10:20:12 Set PythonHome to /home/ailahfaizah/.virtualenvs/tugas12
+2026-12-30 10:20:12 Python main interpreter initialized at 0x7979a9d5cab0
+2026-12-30 10:20:12 python threads support enabled
+2026-12-30 10:20:12 your server socket listen backlog is limited to 100 connections
+2026-12-30 10:20:12 your mercy for graceful operations on workers is 60 seconds
+2026-12-30 10:20:12 setting request body buffering size to 65536 bytes
+2026-12-30 10:20:12 mapped 334256 bytes (326 KB) for 1 cores
+2026-12-30 10:20:12 *** Operational MODE: single process ***
+2026-12-30 10:20:12 initialized 38 metrics
+2026-12-30 10:20:12 WSGI app 0 (mountpoint='') ready in 1 seconds on interpreter 0x7979a9d5cab0 pid: 1 (default app)
+2026-12-30 10:20:12 *** uWSGI is running in multiple interpreter mode ***
+2026-12-30 10:20:12 gracefully (RE)spawned uWSGI master process (pid: 1)
+2026-12-30 10:20:12 spawned uWSGI worker 1 (pid: 2, cores: 1)
+2026-12-30 10:20:12 metrics collector thread started
+2026-12-30 10:20:12 spawned 2 offload threads for uWSGI worker 1
+2026-12-30 10:20:13 announcing my loyalty to the Emperor...
