@@ -47,13 +47,13 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 
 #### Screenshot Aplikasi Live (Browser)
 
-[Tampilan aplikasi live di browser](bukti/06-browser.png)
+![Tampilan aplikasi live di browser](bukti/06-browser.png)
 
 *Akses langsung ke `https://ailahfaizah.pythonanywhere.com` melalui HTTPS menampilkan respons `Kelompok 7 - Waktu server: 2026-12-30 10:20:16.284204`.*
 
 #### Screenshot Dashboard Platform PaaS (PythonAnywhere)
 
-[Dashboard Web App PythonAnywhere](bukti/07-dashboard.png)
+![Dashboard Web App PythonAnywhere](bukti/07-dashboard.png)
 
 *Dashboard konfigurasi web app `ailahfaizah.pythonanywhere.com` pada PythonAnywhere yang menampilkan kontrol Reload, status masa aktif (*Best before date*: 30 Januari 2027), dan statistik trafik.*
 
